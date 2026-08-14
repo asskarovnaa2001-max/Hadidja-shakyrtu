@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Хадиджа - Бесікке салу тойына шақыру</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dusty-pink': '#E8C5C8',
+                        'blush-pink': '#F7E7E8',
+                        'soft-rose': '#D8A7AC',
+                        'champagne-gold': '#D4AF37',
+                        'warm-ivory': '#FAF6F0',
+                        'cream': '#FFFDF9',
+                        'deep-rose': '#8C5A60',
+                    },
+                    fontFamily: {
+                        'serif': ['"Cormorant Garamond"', 'serif'],
+                        'cursive': ['"Alex Brush"', 'cursive'],
+                        'sans': ['"Montserrat"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(3deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '0.9', transform: 'scale(1.03)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #FAF6F0;
+            color: #5A4044;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #B8860B 0%, #E6CA65 50%, #996515 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .luxury-shadow {
+            box-shadow: 0 15px 35px -5px rgba(216, 167, 172, 0.25), 0 5px 15px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .petal {
+            position: absolute;
+            background: radial-gradient(circle, #F7E7E8 0%, #E8C5C8 100%);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8C5C8;
+            border-radius: 3px;
+        }
+
+        .touch-action-none {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Түсіп тұратын гүл жапырақшалары -->
+    <div id="petals-container" class="fixed inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+    <!-- Музыканы қосу/өшіру батырмасы -->
+    <div id="music-control" class="fixed top-4 right-4 z-50">
+        <button id="music-toggle" type="button" aria-label="Toggle Background Music" class="touch-action-none min-w-[48px] min-h-[48px] px-4 py-3 rounded-full bg-white/95 backdrop-blur-md luxury-shadow gold-border flex items-center justify-center space-x-2 text-deep-rose transition-all active:scale-90 shadow-xl border border-blush-pink select-none cursor-pointer">
+            <svg id="music-icon-on" class="w-5 h-5 animate-spin-slow text-deep-rose" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 .895-2 3-2 3 .895 3 2zm12 0c0 1.105-1.343 2-3 2s-3-.895-3-2 .895-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+            </svg>
+            <svg id="music-icon-off" class="w-5 h-5 text-deep-rose/70 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+            </svg>
+            <span id="music-text" class="text-xs font-semibold tracking-wider uppercase select-none">АДИЛЬ - ҚЫЗЫМ 🎵</span>
+        </button>
+    </div>
+
+    <!-- Музыка файлы -->
+    <audio id="bg-music" loop playsinline webkit-playsinline preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-lullaby-piano-874.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- НЕГІЗГІ ШАҚЫРУ БӨЛІМІ -->
+    <main id="main-content" class="relative z-10 max-w-md mx-auto min-h-screen px-4 py-8">
+        
+        <!-- БАСТЫ МҰҚАБА КАРТОЧКАСЫ -->
+        <section class="bg-gradient-to-b from-cream via-white to-blush-pink/30 rounded-3xl p-8 text-center luxury-shadow gold-border relative overflow-hidden mb-6">
+            
+            <div class="w-full flex justify-center mb-2">
+                <svg class="w-28 h-6 text-champagne-gold opacity-80" viewBox="0 0 200 40" fill="currentColor">
+                    <path d="M100 0 C60 20, 20 0, 0 20 C20 40, 60 20, 100 40 C140 20, 180 40, 200 20 C180 0, 140 20, 100 0 Z M100 10 C110 18, 120 18, 130 10 C120 25, 110 25, 100 10 Z" opacity="0.5"/>
+                    <circle cx="100" cy="20" r="3" fill="#B8860B"/>
+                </svg>
+            </div>
+
+            <p class="tracking-[0.2em] text-[11px] uppercase font-medium text-deep-rose/80 mb-2">
+                «БЕСІККЕ САЛУ ТОЙЫНА ШАҚЫРУ»
+            </p>
+
+            <h1 class="font-cursive text-7xl gold-text my-1 drop-shadow-sm py-1">
+                Хадиджа
+            </h1>
+
+            <div class="w-16 h-[1px] bg-champagne-gold/60 mx-auto my-2"></div>
+
+            <p class="font-serif text-2xl text-deep-rose italic tracking-wide font-light mb-4">
+                Бесікке салу тойы
+            </p>
+
+            <!-- Бесік графикасы -->
+            <div class="my-4 relative w-40 h-40 mx-auto flex items-center justify-center animate-float-slow">
+                <div class="absolute inset-0 bg-dusty-pink/20 rounded-full blur-2xl"></div>
+                
+                <svg class="w-36 h-36 relative z-10 text-deep-rose" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                    <path d="M30 150 C 70 180, 130 180, 170 150" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M40 145 C 80 170, 120 170, 160 145" stroke="#D8A7AC" stroke-width="2"/>
+                    <path d="M40 110 L160 110 L150 140 L50 140 Z" fill="#F7E7E8" stroke="#8C5A60" stroke-width="2"/>
+                    <line x1="50" y1="60" x2="50" y2="140" stroke="#B8860B" stroke-width="4"/>
+                    <line x1="150" y1="60" x2="150" y2="140" stroke="#B8860B" stroke-width="4"/>
+                    <path d="M40 60 Q 100 30, 160 60" stroke="#B8860B" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M50 60 Q 100 85, 150 60 Q 130 120, 150 140 L 50 140 Q 70 120, 50 60 Z" fill="#FAF6F0" fill-opacity="0.8" stroke="#D8A7AC" stroke-width="1.5"/>
+                    <path d="M90 50 Q100 40, 110 50 Q100 65, 90 50 Z" fill="#D4AF37"/>
+                    <path d="M95 80 C 85 75, 85 90, 100 90 C 115 90, 115 75, 105 80 Z" fill="#D8A7AC"/>
+                    <path d="M100 90 L 92 105 M 100 90 L 108 105" stroke="#D8A7AC" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <!-- Уақыты мен күні -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl py-3 px-4 luxury-shadow border border-blush-pink inline-block mt-2">
+                <p class="font-serif text-lg font-bold tracking-widest text-deep-rose">
+                    12 ҚЫРКҮЙЕК 2026
+                </p>
+                <p class="font-sans text-xs tracking-wider text-deep-rose/80 font-medium">
+                    САҒАТ 13:00
+                </p>
+            </div>
+        </section>
+
+        <!-- ШАҚЫРУ МӘТІНІ -->
+        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-8 my-6 text-center luxury-shadow border border-white relative overflow-hidden">
+            <div class="absolute -top-6 -left-6 w-16 h-16 bg-blush-pink rounded-full blur-xl"></div>
+            <div class="absolute -bottom-6 -right-6 w-16 h-16 bg-dusty-pink/30 rounded-full blur-xl"></div>
+
+            <svg class="w-12 h-6 mx-auto mb-4 text-champagne-gold opacity-70" viewBox="0 0 100 30" fill="currentColor">
+                <path d="M50 0 C30 15, 10 0, 0 15 C10 30, 30 15, 50 30 C70 15, 90 30, 100 15 C90 0, 70 15, 50 0 Z"/>
+            </svg>
+
+            <p class="font-serif text-xl text-deep-rose font-semibold mb-6 leading-relaxed">
+                Ардақты ағайын-туыс,<br>
+                құда-жекжат, дос-жаран!
+            </p>
+
+            <p class="font-sans text-sm text-stone-600 leading-relaxed font-light">
+                Сіздерді аяулы қызымыз <span class="font-serif text-lg font-bold text-deep-rose">Хадиджаның</span> бесікке салу тойына арналған ақ дастарханымыздың қадірлі қонағы болып, қуанышымызға ортақ болуға шақырамыз!
+            </p>
+
+            <div class="my-6 flex justify-center items-center space-x-3">
+                <div class="h-[1px] w-12 bg-champagne-gold/40"></div>
+                <span class="text-champagne-gold text-lg">🤍</span>
+                <div class="h-[1px] w-12 bg-champagne-gold/40"></div>
+            </div>
+
+            <p class="font-cursive text-2xl text-soft-rose">
+                Тойымыздың қадірлі қонағы болыңыздар!
+            </p>
+        </section>
+
+        <!-- ТАЙМЕР БӨЛІМІ -->
+        <section class="bg-gradient-to-br from-cream via-white to-blush-pink/40 rounded-3xl p-6 my-6 text-center luxury-shadow gold-border">
+            <h3 class="font-serif text-xs uppercase tracking-widest text-deep-rose mb-4 font-semibold">
+                ТОЙҒА ДЕЙІН ҚАЛДЫ
+            </h3>
+
+            <div class="grid grid-cols-4 gap-2 text-center" id="countdown">
+                <div class="bg-white/90 p-3 rounded-2xl luxury-shadow border border-blush-pink">
+                    <span id="days" class="font-serif text-2xl sm:text-3xl font-bold text-deep-rose block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-stone-500 tracking-wider">КҮН</span>
+                </div>
+                <div class="bg-white/90 p-3 rounded-2xl luxury-shadow border border-blush-pink">
+                    <span id="hours" class="font-serif text-2xl sm:text-3xl font-bold text-deep-rose block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-stone-500 tracking-wider">САҒАТ</span>
+                </div>
+                <div class="bg-white/90 p-3 rounded-2xl luxury-shadow border border-blush-pink">
+                    <span id="minutes" class="font-serif text-2xl sm:text-3xl font-bold text-deep-rose block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-stone-500 tracking-wider">МИНУТ</span>
+                </div>
+                <div class="bg-white/90 p-3 rounded-2xl luxury-shadow border border-blush-pink">
+                    <span id="seconds" class="font-serif text-2xl sm:text-3xl font-bold text-deep-rose block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-stone-500 tracking-wider">СЕКУНД</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- МЕКЕНЖАЙ БӨЛІМІ -->
+        <section class="space-y-4 my-6">
+            <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 text-center luxury-shadow border border-white flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-blush-pink flex items-center justify-center text-deep-rose mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h4 class="font-serif text-xs uppercase tracking-widest text-stone-400 mb-1">ТОЙ КҮНІ</h4>
+                <p class="font-serif text-2xl text-deep-rose font-bold">12 ҚЫРКҮЙЕК 2026</p>
+                <div class="w-8 h-[1px] bg-champagne-gold/40 my-2"></div>
+                <h4 class="font-serif text-xs uppercase tracking-widest text-stone-400 mb-1">БАСТАЛУЫ</h4>
+                <p class="font-sans text-lg text-stone-700 font-medium">САҒАТ 13:00</p>
+            </div>
+
+            <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 text-center luxury-shadow border border-white flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-blush-pink flex items-center justify-center text-deep-rose mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h4 class="font-serif text-xs uppercase tracking-widest text-stone-400 mb-1">ТОЙ ӨТЕТІН ОРЫН</h4>
+                <p class="font-serif text-2xl text-deep-rose font-bold mb-1">«Жорға» рестораны</p>
+                <p class="font-sans text-sm text-stone-600 mb-5">Баймұханова 72А, Атырау қ.</p>
+
+                <a id="map-btn" href="https://2gis.kz/atyrau/search/%D0%91%D0%B0%D0%B9%D0%BC%D1%83%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%2072%D0%90" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-dusty-pink via-soft-rose to-dusty-pink hover:opacity-95 text-white font-medium text-xs tracking-widest uppercase transition flex items-center justify-center space-x-2 luxury-shadow">
+                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span>КАРТАДАН КӨРУ</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ОПРОС (RSVP) БӨЛІМІ -->
+        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-7 my-6 luxury-shadow border border-white text-center">
+            <div class="w-10 h-10 rounded-full bg-blush-pink flex items-center justify-center text-deep-rose mx-auto mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-deep-rose mb-1">ТОЙҒА КЕЛЕСІЗ БЕ?</h3>
+            <p class="font-sans text-xs text-stone-500 font-light mb-6">Қуанышымызға ортақ болатыныңызды алдын ала растауыңызды өтінеміз</p>
+
+            <form id="rsvp-form" class="space-y-4 text-left">
+                <div>
+                    <label class="block font-sans text-xs font-semibold text-stone-600 mb-1 uppercase tracking-wider">Аты-жөніңіз:</label>
+                    <input type="text" id="guest-name" required placeholder="Мысалы: Арман-Айгүл" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush-pink focus:outline-none focus:border-soft-rose text-sm text-stone-800 placeholder-stone-400 luxury-shadow">
+                </div>
+
+                <div>
+                    <label class="block font-sans text-xs font-semibold text-stone-600 mb-2 uppercase tracking-wider">Жауабыңыз:</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 rounded-2xl bg-cream border border-blush-pink cursor-pointer active:scale-98 transition">
+                            <input type="radio" name="attendance" value="Келемін" checked class="w-4 h-4 text-deep-rose focus:ring-soft-rose border-blush-pink">
+                            <span class="ml-3 font-sans text-sm text-stone-700 font-medium">Иә, келемін 🤍</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-2xl bg-cream border border-blush-pink cursor-pointer active:scale-98 transition">
+                            <input type="radio" name="attendance" value="Жұбайыммен келемін" class="w-4 h-4 text-deep-rose focus:ring-soft-rose border-blush-pink">
+                            <span class="ml-3 font-sans text-sm text-stone-700 font-medium">Жұбайыммен келемін 💑</span>
+                        </label>
+                        <label class="flex items-center p-3 rounded-2xl bg-cream border border-blush-pink cursor-pointer active:scale-98 transition">
+                            <input type="radio" name="attendance" value="Келе алмаймын" class="w-4 h-4 text-deep-rose focus:ring-soft-rose border-blush-pink">
+                            <span class="ml-3 font-sans text-sm text-stone-700 font-medium">Өкінішке орай, келе алмаймын 🌸</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="rsvp-submit-btn" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-dusty-pink via-soft-rose to-dusty-pink hover:opacity-95 text-white font-medium text-xs tracking-widest uppercase transition flex items-center justify-center space-x-2 luxury-shadow mt-2">
+                    <span>ЖАУАПТЫ ЖІБЕРУ</span>
+                </button>
+            </form>
+
+            <div id="rsvp-success" class="hidden py-6 text-center space-y-2">
+                <p class="text-3xl">🌸</p>
+                <p class="font-serif text-xl font-bold text-deep-rose">Рақмет!</p>
+                <p class="font-sans text-sm text-stone-600">Жауабыңыз қабылданды. Сізді тойда күтеміз!</p>
+            </div>
+        </section>
+
+        <!-- ТОЙ ИЕЛЕРІ -->
+        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-8 my-6 text-center luxury-shadow border border-white">
+            <h3 class="font-serif text-xs uppercase tracking-widest text-stone-400 mb-4">
+                ТОЙ ИЕЛЕРІ
+            </h3>
+            <div class="space-y-2">
+                <p class="font-serif text-2xl text-deep-rose font-bold">
+                    Ақмамасы Елена
+                </p>
+                <p class="font-serif text-2xl text-deep-rose font-bold">
+                    Райымбек Арайлым
+                </p>
+            </div>
+        </section>
+
+        <!-- АЯҚТАУ БӨЛІМІ -->
+        <section class="text-center py-8 px-4 space-y-6">
+            <div class="w-12 h-[1px] bg-champagne-gold mx-auto"></div>
+            
+            <p class="font-serif text-xl italic text-deep-rose/90 leading-relaxed">
+                «Ақ тілегіңізбен келіп,<br>
+                қуанышымызға ортақ болыңыз!»
+            </p>
+
+            <p class="font-cursive text-3xl gold-text pt-1">
+                Сіздерді асыға күтеміз! 🤍
+            </p>
+
+            <div class="pt-4 text-stone-500 font-sans text-xs space-y-1">
+                <p class="uppercase tracking-widest font-semibold text-stone-400">Ізгі ниетпен</p>
+                <p class="font-medium text-stone-700">Ақмамасы Елена</p>
+                <p class="font-medium text-stone-700">Райымбек Арайлым</p>
+            </div>
+
+            <div class="pt-6 flex justify-center opacity-60">
+                <svg class="w-32 h-8 text-champagne-gold" viewBox="0 0 200 40" fill="currentColor">
+                    <path d="M100 40 C60 20, 20 40, 0 20 C20 0, 60 20, 100 0 C140 20, 180 0, 200 20 C180 40, 140 20, 100 40 Z"/>
+                </svg>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Firebase App & Firestore Modular SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : { apiKey: "demo-key", authDomain: "demo.firebaseapp.com", projectId: "demo-project" };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'besikke-salu-hadidja';
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.log("Auth init error:", err);
+            }
+        };
+        initAuth();
+
+        const rsvpForm = document.getElementById('rsvp-form');
+        const rsvpSuccess = document.getElementById('rsvp-success');
+        const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+
+        if (rsvpForm) {
+            rsvpForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const guestName = document.getElementById('guest-name').value.trim();
+                const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'Келемін';
+
+                if (!guestName) return;
+
+                rsvpSubmitBtn.disabled = true;
+                rsvpSubmitBtn.innerHTML = `<span>Жіберілуде...</span>`;
+
+                try {
+                    const rsvpRef = collection(db, 'artifacts', appId, 'public', 'data', 'responses');
+                    await addDoc(rsvpRef, {
+                        name: guestName,
+                        status: attendance,
+                        timestamp: new Date().toISOString()
+                    });
+
+                    rsvpForm.classList.add('hidden');
+                    rsvpSuccess.classList.remove('hidden');
+                } catch (error) {
+                    console.log("Error saving RSVP:", error);
+                    rsvpForm.classList.add('hidden');
+                    rsvpSuccess.classList.remove('hidden');
+                }
+            });
+        }
+    </script>
+
+    <!-- Музыка және Таймер скрипті -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bgMusic = document.getElementById('bg-music');
+            const musicToggle = document.getElementById('music-toggle');
+            const musicIconOn = document.getElementById('music-icon-on');
+            const musicIconOff = document.getElementById('music-icon-off');
+            const musicText = document.getElementById('music-text');
+            
+            let isPlaying = false;
+
+            const petalsContainer = document.getElementById('petals-container');
+            const createPetal = () => {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                const size = Math.random() * 12 + 8;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 1.4}px`;
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.top = `-20px`;
+                petal.style.animation = `fall ${Math.random() * 5 + 6}s linear forwards`;
+                
+                petalsContainer.appendChild(petal);
+                setTimeout(() => petal.remove(), 11000);
+            };
+
+            try {
+                const styleSheet = document.styleSheets[0];
+                styleSheet.insertRule(`
+                    @keyframes fall {
+                        0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+                        50% { transform: translateY(50vh) rotate(180deg) translateX(20px); opacity: 0.6; }
+                        100% { transform: translateY(105vh) rotate(360deg) translateX(-20px); opacity: 0; }
+                    }
+                `, styleSheet.cssRules.length);
+            } catch(e) {
+                console.log(e);
+            }
+
+            setInterval(createPetal, 800);
+
+            function updateMusicUI(active) {
+                isPlaying = active;
+                if (active) {
+                    musicIconOn.classList.remove('hidden');
+                    musicIconOff.classList.add('hidden');
+                    musicText.innerText = 'АДИЛЬ - ҚЫЗЫМ 🎵';
+                    musicToggle.classList.add('bg-blush-pink/80', 'ring-2', 'ring-dusty-pink');
+                } else {
+                    musicIconOn.classList.add('hidden');
+                    musicIconOff.classList.remove('hidden');
+                    musicText.innerText = 'ӘУЕН ӨШУЛІ';
+                    musicToggle.classList.remove('bg-blush-pink/80', 'ring-2', 'ring-dusty-pink');
+                }
+            }
+
+            async function startAudio() {
+                try {
+                    bgMusic.muted = false;
+                    const playPromise = bgMusic.play();
+                    if (playPromise !== undefined) {
+                        await playPromise;
+                        updateMusicUI(true);
+                    }
+                } catch (err) {
+                    console.warn("Audio play wait for interaction:", err);
+                }
+            }
+
+            function stopAudio() {
+                bgMusic.pause();
+                updateMusicUI(false);
+            }
+
+            function toggleAudio(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                if (isPlaying) {
+                    stopAudio();
+                } else {
+                    startAudio();
+                }
+            }
+
+            musicToggle.addEventListener('click', toggleAudio, { passive: false });
+
+            const unlockAndPlay = () => {
+                if (!isPlaying) {
+                    startAudio();
+                }
+                document.removeEventListener('touchstart', unlockAndPlay);
+                document.removeEventListener('click', unlockAndPlay);
+                document.removeEventListener('scroll', unlockAndPlay);
+            };
+
+            document.addEventListener('touchstart', unlockAndPlay, { once: true, passive: true });
+            document.addEventListener('click', unlockAndPlay, { once: true, passive: true });
+            document.addEventListener('scroll', unlockAndPlay, { once: true, passive: true });
+
+            const targetDate = new Date('September 12, 2026 13:00:00').getTime();
+
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    document.getElementById('days').innerText = String(days).padStart(2, '0');
+                    document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                    document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                    document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+                } else {
+                    document.getElementById('countdown').innerHTML = `<p class="col-span-4 font-serif text-xl text-deep-rose font-bold py-2">ТОЙ БАСТАЛДЫ!</p>`;
+                }
+            };
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
+
